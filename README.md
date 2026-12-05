@@ -1,112 +1,176 @@
-OpenExtract
+# OpenExtract
 
-An open-source toolkit for reliable AI document extraction, structured outputs, evidence tracing, and evaluation.
+An open-source Python toolkit exploring reliable document extraction, structured outputs, evidence tracing, and evaluation.
 
-OpenExtract aims to help developers build more reliable document-processing systems using Large Language Models (LLMs).
+OpenExtract aims to help developers build more reliable document-processing systems, particularly those powered by Large Language Models (LLMs).
 
-Extracting information from documents with AI is not just about generating answers. Developers also need to validate outputs, trace extracted information back to its source, handle uncertainty, and evaluate model performance.
+Extracting information from documents is not just about generating answers. Developers also need to validate outputs, identify missing information, trace extracted values to their sources, handle uncertainty, and evaluate extraction quality.
 
 OpenExtract is being developed to make these processes easier to understand, implement, and test.
 
-The Problem
+## The Problem
 
-AI-powered document extraction can produce incorrect, incomplete, or unsupported information.
+Document extraction systems can produce incorrect, incomplete, or unsupported information.
 
 Common challenges include:
 
-* Inconsistent structured outputs.
-* Missing or incorrectly extracted information.
-* Difficulty tracing extracted values to their original sources.
-* Limited visibility into model uncertainty.
-* Challenges evaluating extraction accuracy.
+- Inconsistent structured outputs.
+- Missing or incorrectly extracted information.
+- Difficulty tracing extracted values to their original sources.
+- Limited visibility into model uncertainty.
+- Challenges evaluating extraction accuracy.
 
-OpenExtract aims to provide practical, reusable tools and examples for addressing these problems.
+OpenExtract explores practical, reusable approaches to addressing these problems.
 
-Project Goals
+## Current Features
+
+The initial version includes:
+
+- Basic invoice extraction from labeled plain-text input.
+- Structured invoice data models using Pydantic.
+- Automatic missing-field detection.
+- Validation of extracted field values.
+- Unit tests covering extraction and validation.
+- A basic working extraction example.
+
+**Current implementation note:** The initial extractor uses Python regular expressions (pattern matching). It does not yet use an LLM or support PDF/OCR extraction.
+
+## Quick Start
+
+### Requirements
+
+- Python 3.10 or later.
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Kimprudy/Open-extract.git
+cd Open-extract
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install OpenExtract:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+### Basic Example
+
+```python
+from openextract import extract_invoice
+
+invoice_text = """
+Invoice Number: INV-2026-001
+Vendor: Acme Supplies
+Date: 2026-12-01
+Total: 1,250.50
+Currency: USD
+"""
+
+invoice = extract_invoice(invoice_text)
+
+print(invoice.model_dump_json(indent=2))
+```
+
+### Run Tests
+
+```bash
+python -m pytest -v
+```
+
+## Planned Features
+
+- [ ] LLM-powered document extraction examples.
+- [ ] Structured JSON output and schema validation.
+- [ ] Source evidence mapping and traceability.
+- [ ] Missing-field and uncertainty detection improvements.
+- [ ] Extraction evaluation and testing utilities.
+- [ ] Synthetic document datasets.
+- [ ] Model comparison experiments.
+- [ ] PDF and OCR extraction support.
+- [ ] Developer guides and tutorials.
+
+Features will be implemented and documented as development progresses.
+
+## Project Goals
 
 1. Provide reusable document extraction workflows.
 2. Demonstrate structured outputs using JSON and schemas.
 3. Explore source evidence and traceability.
 4. Develop approaches for evaluating extraction quality.
-5. Document common LLM extraction failures and practical solutions.
+5. Document common extraction failures and practical solutions.
 6. Encourage collaboration and contributions from the open-source community.
 
-Planned Features
-
-* [ ]	Document extraction examples using LLMs.
-* [ ]	Structured JSON output and schema validation.
-* [ ]	Source evidence mapping.
-* [ ]	Missing-field and uncertainty detection.
-* [ ]	Extraction evaluation and testing utilities.
-* [ ]	Example datasets using synthetic documents.
-* [ ]	Model comparison experiments.
-* [ ]	Developer guides and tutorials.
-
-Features will be implemented and documented as development progresses.
-
-Intended Audience
+## Intended Audience
 
 OpenExtract is intended for:
 
-* AI and machine learning developers.
-* LLM application builders.
-* Automation engineers.
-* Researchers exploring information extraction.
-* Developers building document-processing applications.
+- AI and machine learning developers.
+- LLM application builders.
+- Automation engineers.
+- Researchers exploring information extraction.
+- Developers building document-processing applications.
 
-Proposed Technology Stack
+## Technology Stack
 
-* Python: Core development language.
-* Pydantic: Data validation and structured schemas.
-* LLM APIs: Model integration and extraction experiments.
-* Pytest: Testing and quality assurance.
-* GitHub Actions: Automated testing and continuous integration.
+- **Python:** Core development language.
+- **Pydantic:** Data validation and structured schemas.
+- **Pytest:** Testing and quality assurance.
+- **LLM APIs:** Planned model integration and extraction experiments.
+- **GitHub Actions:** Planned automated testing and continuous integration.
 
-The implementation may evolve as the project develops.
+## Project Structure
 
-Project Structure
-
-The repository will gradually adopt a structure similar to:
-
-open-extract/
-├── docs/
+```text
+Open-extract/
 ├── examples/
 ├── tests/
 ├── src/
-│   └── open_extract/
+│   └── openextract/
 ├── README.md
-├── CONTRIBUTING.md
 ├── LICENSE
 └── pyproject.toml
+```
 
-Contributing
+The project structure will evolve as new capabilities are introduced.
+
+## Contributing
 
 OpenExtract welcomes meaningful contributions from developers and researchers.
 
 Potential contributions include:
 
-* Improving extraction examples.
-* Adding tests and validation utilities.
-* Identifying edge cases.
-* Improving documentation.
-* Suggesting new evaluation methods.
+- Improving extraction examples.
+- Adding tests and validation utilities.
+- Identifying edge cases.
+- Improving documentation.
+- Suggesting new evaluation methods.
 
 Please open an issue to discuss significant changes before submitting a pull request.
 
-See CONTRIBUTING.md for contribution guidelines as they become available.
+Contribution guidelines will be expanded as the project grows.
 
-Development Status
+## Development Status
 
-Early development.
+**Early development — version 0.1.0**
 
-The project is currently establishing its documentation, technical foundation, and initial implementation.
+The initial invoice extraction toolkit is implemented, with further development focused on improving reliability, expanding extraction capabilities, and introducing evaluation tools.
 
-Licence
+## Licence
 
-This project is licensed under the MIT License. See LICENSE for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-Maintainer
+## Maintainer
 
-Created and maintained by @Kimprudy.
+Created and maintained by [@Kimprudy](https://github.com/Kimprudy).
 
-OpenExtract is an independent open-source project exploring practical approaches to reliable AI document extraction.
+OpenExtract is an independent open-source project exploring practical approaches to reliable document extraction.
