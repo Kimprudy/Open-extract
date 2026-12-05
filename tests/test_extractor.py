@@ -64,6 +64,30 @@ def test_ignores_subtotal_when_extracting_total_amount():
     assert invoice.total_amount == Decimal("1250.50")
 
 
+def test_extracts_invoice_date_label_variant():
+    invoice = extract_invoice("Invoice Date: 2026-12-01")
+
+    assert invoice.invoice_date == date(2026, 12, 1)
+
+
+def test_extracts_supplier_label_variant():
+    invoice = extract_invoice("Supplier: Acme Supplies")
+
+    assert invoice.vendor_name == "Acme Supplies"
+
+
+def test_extracts_invoice_total_label_variant():
+    invoice = extract_invoice("Invoice Total: 1,250.50")
+
+    assert invoice.total_amount == Decimal("1250.50")
+
+
+def test_does_not_treat_amount_due_as_total_amount():
+    invoice = extract_invoice("Amount Due: 1,250.50")
+
+    assert invoice.total_amount is None
+
+
 import pytest
 from pydantic import ValidationError
 

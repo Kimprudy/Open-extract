@@ -9,9 +9,9 @@ def extract_invoice(text: str) -> InvoiceExtraction:
 
     patterns = {
         "invoice_number": r"^\s*Invoice\s*(?:Number|No\.?|#)\s*[:#]?\s*([A-Z0-9-]+)",
-        "vendor_name": r"^\s*Vendor\s*:\s*(.+)",
-        "invoice_date": r"^\s*Date\s*:\s*(\d{4}-\d{2}-\d{2})",
-        "total_amount": r"^\s*Total\s*:\s*([0-9,]+(?:\.[0-9]{2})?)",
+        "vendor_name": r"^\s*(?:Vendor|Supplier)\s*:\s*(.+)",
+        "invoice_date": r"^\s*(?:Invoice\s+)?Date\s*:\s*(\d{4}-\d{2}-\d{2})",
+        "total_amount": r"^\s*(?:Invoice\s+)?Total\s*:\s*([0-9,]+(?:\.[0-9]{2})?)",
         "currency": r"^\s*Currency\s*:\s*([A-Z]{3})",
     }
 
