@@ -1,4 +1,5 @@
 
+from datetime import date
 from decimal import Decimal
 
 from openextract import extract_invoice
@@ -37,6 +38,31 @@ def test_identifies_missing_information_in_invoice_text():
         "invoice_number",
         "invoice_date",
     ]
+
+
+def test_ignores_due_date_when_extracting_invoice_date():
+    invoice_text = """
+    Invoice Number: INV-2026-001
+    Due Date: 2027-01-15
+    Date: 2026-12-01
+    """
+
+    invoice = extract_invoice(invoice_text)
+
+    assert invoice.invoice_date == date(2026, 12, 1)
+
+
+def test_ignores_subtotal_when_extracting_total_amount():
+    invoice_text = """
+    Invoice Number: INV-2026-001
+    Subtotal: 1,000.00
+    Total: 1,250.50
+    """
+
+    invoice = extract_invoice(invoice_text)
+
+    assert invoice.total_amount == Decimal("1250.50")
+
 
 import pytest
 from pydantic import ValidationError
